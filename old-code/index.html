@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AlignCV - Side-by-Side JD Resume Creator</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=IBM+Plex+Serif:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- Main Styles -->
+    <link rel="stylesheet" href="styles.css">
+    <!-- Libraries (Local copy for Offline Support) -->
+    <script src="pdf.min.js"></script>
+    <script src="mammoth.browser.min.js"></script>
+    <script src="marked.min.js"></script>
+</head>
+<body>
+    <!-- JobOwl Landing Page -->
+    <div id="landing-page" class="landing-page active">
+        <!-- Landing Header -->
+        <header class="landing-header">
+            <div class="landing-nav-container">
+                <div class="landing-logo">
+                    <i class="fa-solid fa-wand-magic-sparkles logo-icon"></i>
+                    <span>JobOwl<span>Align</span></span>
+                </div>
+                <nav class="landing-nav-links">
+                    <a href="#features-section">Features</a>
+                    <a href="#example-section">How it Works</a>
+                    <a href="#pricing-section">Pricing</a>
+                    <a href="#faq-section">FAQs</a>
+                </nav>
+                <div class="landing-nav-actions">
+                    <button id="btn-nav-tailor" class="btn btn-primary">Tailor My Resume</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="landing-hero">
+            <div class="hero-content">
+                <h1>Tailor your Resume<br>to any Job Description</h1>
+                <p>Generate a job-specific resume in seconds, based on your real experience and skills. Paste in a job description and get a version of your resume tailored to what that role requires (ATS-friendly).</p>
+                <div class="hero-actions">
+                    <button id="btn-hero-start" class="btn btn-primary btn-lg btn-glow">Tailor My Resume for Free!</button>
+                    <span class="subtext">Free to start · No credit card required</span>
+                    
+                    <div class="onboarding-template-select margin-top-md">
+                        <span class="onboarding-label">Select ATS-Friendly Template:</span>
+                        <div class="onboarding-template-options">
+                            <button type="button" class="onboarding-tpl-btn active" data-template="sharp">
+                                <i class="fa-solid fa-square-poll-vertical"></i> Sharp (IBM Plex Serif)
+                            </button>
+                            <button type="button" class="onboarding-tpl-btn" data-template="minimal">
+                                <i class="fa-solid fa-table-cells-large"></i> Minimal (DM Sans)
+                            </button>
+                            <button type="button" class="onboarding-tpl-btn" data-template="classic">
+                                <i class="fa-solid fa-book-open"></i> Classic (Georgia)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-preview">
+                <div class="preview-card glass-panel">
+                    <div class="preview-header">
+                        <div class="dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+                        <div class="preview-title">JobOwl Resume Tailoring</div>
+                    </div>
+                    <div class="preview-body">
+                        <div class="diff-block">
+                            <span class="diff-label label-removed">Original Bullet</span>
+                            <p class="bullet-text text-removed">~~Responsible for writing frontend code for the user portal.~~</p>
+                        </div>
+                        <div class="diff-block">
+                            <span class="diff-label label-added">Tailored Bullet</span>
+                            <p class="bullet-text text-added">++Architected responsive UI components using **React** and **Redux**, boosting page speed by 25% to align with high-scale JD priorities.++</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How it works (Features) -->
+        <section id="features-section" class="landing-section features-section">
+            <div class="section-header">
+                <h2>Stop rewriting your resume for every role</h2>
+                <p>Generate a job-specific resume in seconds, based on your real experience and skills.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card glass-panel">
+                    <div class="feature-icon"><i class="fa-solid fa-file-shield icon-blue"></i></div>
+                    <h3>Clear resume templates</h3>
+                    <p>Our templates are easily readable by ATS systems, ensuring your resume gets past the initial screening.</p>
+                </div>
+                <div class="feature-card glass-panel">
+                    <div class="feature-icon"><i class="fa-solid fa-briefcase icon-purple"></i></div>
+                    <h3>Look like a clear role fit</h3>
+                    <p>Reframes your experience and reorders skills so the role’s priorities show up instantly, so recruiters see the match in seconds.</p>
+                </div>
+                <div class="feature-card glass-panel">
+                    <div class="feature-icon"><i class="fa-solid fa-key icon-green"></i></div>
+                    <h3>Injects relevant keywords</h3>
+                    <p>Takes the most important keywords from the job description and adds them naturally to your resume.</p>
+                </div>
+                <div class="feature-card glass-panel">
+                    <div class="feature-icon"><i class="fa-solid fa-circle-check icon-yellow"></i></div>
+                    <h3>Higher interview rates</h3>
+                    <p>Users report a significant increase in interview invitations after using JobOwl to tailor their resumes.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Example visualizer -->
+        <section id="example-section" class="landing-section example-section">
+            <div class="section-header">
+                <h2>See what changes JobOwl makes</h2>
+                <p>Visualize the precise changes made to fit your background to the target job description.</p>
+            </div>
+            <div class="example-container glass-panel">
+                <div class="example-tabs">
+                    <button class="example-tab-btn active" data-tab="original">Original Resume</button>
+                    <button class="example-tab-btn" data-tab="tailored">Tailored Resume</button>
+                </div>
+                <div class="example-tab-content">
+                    <div class="tab-pane active" id="tab-original">
+                        <div class="mock-resume">
+                            <h3>Suhas Kumar</h3>
+                            <p class="role-title">Software Engineer</p>
+                            <ul>
+                                <li>Developed and maintained user-facing portals.</li>
+                                <li>Wrote code in HTML, CSS and JavaScript.</li>
+                                <li>Helped fix bugs and release updates.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="tab-pane" id="tab-tailored">
+                        <div class="mock-resume">
+                            <h3>Suhas Kumar</h3>
+                            <p class="role-title">Software Engineer</p>
+                            <ul>
+                                <li>Developed and maintained <span class="diff-added">5+ high-performance React user portals</span>, improving loading speed by <span class="diff-added">20%</span>.</li>
+                                <li>Designed responsive, modern UI layouts using <span class="diff-added">HTML5, CSS Flexbox/Grid, and modern JavaScript (ES6+)</span>.</li>
+                                <li>Participated in <span class="diff-added">Agile Scrum daily stand-ups</span> and optimized release deployment workflows.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing Section -->
+        <section id="pricing-section" class="landing-section pricing-section">
+            <div class="section-header">
+                <h2>Simple, Transparent Pricing</h2>
+                <p>Start tailoring your resume for free, or unlock unlimited features.</p>
+            </div>
+            <div class="pricing-grid">
+                <div class="pricing-card glass-panel">
+                    <h3>Starter Plan</h3>
+                    <div class="price">Free</div>
+                    <span class="price-desc">(no credit card required!)</span>
+                    <ul class="pricing-features">
+                        <li><i class="fa-solid fa-check text-green"></i> 3 Tailored Resumes for Free</li>
+                        <li><i class="fa-solid fa-check text-green"></i> Mock Offline AI Engine</li>
+                        <li><i class="fa-solid fa-check text-green"></i> Standard ATS Spacing</li>
+                        <li><i class="fa-solid fa-check text-green"></i> Markdown & TXT Export</li>
+                    </ul>
+                    <button class="btn btn-secondary btn-block btn-pricing-start">Get Started for Free</button>
+                </div>
+                <div class="pricing-card glass-panel popular">
+                    <div class="badge badge-green">RECOMMENDED</div>
+                    <h3>JobOwl Pro</h3>
+                    <div class="price">$24.99<span class="period">/month</span></div>
+                    <span class="price-desc">Land interviews or get a refund</span>
+                    <ul class="pricing-features">
+                        <li><i class="fa-solid fa-check text-green"></i> Unlimited Tailored Resumes</li>
+                        <li><i class="fa-solid fa-check text-green"></i> Unlimited Tailored Cover Letters</li>
+                        <li><i class="fa-solid fa-check text-green"></i> Custom Gemini AI Engine</li>
+                        <li><i class="fa-solid fa-check text-green"></i> Interactive Markdown Editor</li>
+                        <li><i class="fa-solid fa-check text-green"></i> Priority Support & Backups</li>
+                    </ul>
+                    <button class="btn btn-primary btn-block btn-glow btn-pricing-start">Get Started with Pro</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQs Section -->
+        <section id="faq-section" class="landing-section faq-section">
+            <div class="section-header">
+                <h2>Frequently asked questions</h2>
+                <p>Have questions about how JobOwl helps you tailor your resume? We have answers.</p>
+            </div>
+            <div class="faq-container">
+                <div class="faq-item glass-panel">
+                    <button class="faq-question">
+                        <span>Is this resume builder ATS-friendly?</span>
+                        <i class="fa-solid fa-plus faq-chevron"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Yes, absolutely. ATS (Applicant Tracking Systems) parse text. JobOwl generates clean, structured Markdown, PDF, and TXT resumes without tables or complex graphics, guaranteeing optimal parsing scores for recruiter software.</p>
+                    </div>
+                </div>
+                <div class="faq-item glass-panel">
+                    <button class="faq-question">
+                        <span>Do I need to sign up or log in?</span>
+                        <i class="fa-solid fa-plus faq-chevron"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>No login or registration is required. Our app is designed to be serverless and client-side first, meaning you can start using all tools immediately from your local browser session.</p>
+                    </div>
+                </div>
+                <div class="faq-item glass-panel">
+                    <button class="faq-question">
+                        <span>How does the Gemini API key configuration work?</span>
+                        <i class="fa-solid fa-plus faq-chevron"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>You can use our smart offline Mock AI for free. To use actual real-time AI alignments, you can save your Gemini API key in the configuration panel. It is stored securely in your local browser storage and sent directly to Google APIs (serverless).</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="landing-footer">
+            <p>&copy; 2026 JobOwl Align. Backed by Career Experts.</p>
+            <div class="footer-links">
+                <a href="#features-section">Features</a>
+                <a href="#pricing-section">Pricing</a>
+                <a href="mailto:contact@jobowl.co">Contact Support</a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Main Workspace Area -->
+    <div class="app-container">
+        <!-- Sidebar: History & Settings -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fa-solid fa-wand-magic-sparkles logo-icon"></i>
+                    <span>Align<span>CV</span></span>
+                </div>
+                <button id="btn-new-align" class="btn btn-secondary btn-icon-only" title="New Alignment">
+                    <i class="fa-solid fa-plus"></i>
+                </button>
+            </div>
+
+            <div class="sidebar-content">
+                <div class="sidebar-section">
+                    <h3>ALIGNMENT HISTORY</h3>
+                    <div id="history-list" class="history-list">
+                        <!-- History items will be dynamically injected here -->
+                        <div class="no-history-msg">No previous alignments</div>
+                    </div>
+                </div>
+
+                <div class="sidebar-section settings-section">
+                    <button id="btn-toggle-settings" class="settings-toggle">
+                        <i class="fa-solid fa-gear"></i>
+                        <span>AI API Configuration</span>
+                        <i class="fa-solid fa-chevron-down chevron"></i>
+                    </button>
+                    <div id="settings-panel" class="settings-panel collapsed">
+                        <p class="settings-desc">Provide your Gemini API key to run actual AI-powered alignments. Otherwise, a smart mock generator is used.</p>
+                        <div class="form-group">
+                            <label for="gemini-api-key">Gemini API Key</label>
+                            <div class="input-with-icon">
+                                <i class="fa-solid fa-key"></i>
+                                <input type="password" id="gemini-api-key" placeholder="AIzaSy...">
+                                <button type="button" id="btn-toggle-api-visibility" class="btn-api-visibility">
+                                    <i class="fa-solid fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <button id="btn-save-settings" class="btn btn-primary btn-sm btn-block">Save API Key</button>
+                        <div id="api-status" class="api-status-badge mock-active">
+                            <span class="status-dot"></span>
+                            <span class="status-text">Demo Mode (Mock API)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="sidebar-footer">
+                <button id="btn-sidebar-home" class="btn btn-secondary btn-sm btn-block" style="margin-bottom: 8px;">
+                    <i class="fa-solid fa-house"></i> Back to Homepage
+                </button>
+                <p>&copy; 2026 JobOwl Align. Serverless.</p>
+            </div>
+        </aside>
+
+        <!-- Main Workspace Area -->
+        <main class="main-content">
+            <!-- Header bar -->
+            <header class="top-bar">
+                <div class="top-bar-title">
+                    <h1 id="workspace-title">New Resume Alignment</h1>
+                    <p id="workspace-subtitle" class="text-muted">Align a resume to your target job description side-by-side</p>
+                </div>
+                <div class="top-bar-actions">
+                    <button id="btn-go-home" class="btn btn-secondary btn-sm" title="Return to Landing Page">
+                        <i class="fa-solid fa-house"></i> <span>Home</span>
+                    </button>
+                    <button id="btn-theme-toggle" class="btn btn-secondary btn-icon-only" title="Toggle Theme">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Workspace Screen 1: Input Panel (Shown initially) -->
+            <div id="input-screen" class="workspace-screen active">
+                <div class="input-grid">
+                    <!-- Column 1: Source Resume -->
+                    <div class="card glass-panel flex-column">
+                        <div class="card-header">
+                            <div class="card-title">
+                                <i class="fa-solid fa-file-invoice icon-blue"></i>
+                                <h2>1. Source Resume</h2>
+                            </div>
+                            <span class="card-subtitle">Upload your existing CV or paste its content</span>
+                        </div>
+                        
+                        <div class="card-content flex-grow">
+                            <!-- Upload controls -->
+                            <div class="upload-options">
+                                <button type="button" id="btn-upload-file" class="btn-upload">
+                                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                                    <span>Upload File</span>
+                                    <span class="file-types">PDF, DOCX, TXT</span>
+                                </button>
+                                <input type="file" id="file-input" accept=".pdf,.docx,.txt,.md" style="display: none;">
+                                
+                                <button id="btn-google-drive" class="btn-upload btn-gdrive">
+                                    <i class="fa-brands fa-google-drive"></i>
+                                    <span>Import Drive</span>
+                                    <span class="file-types">Connect & Choose</span>
+                                </button>
+                            </div>
+
+                            <!-- Paste area -->
+                            <div class="form-group flex-grow flex-column margin-top-lg">
+                                <div class="textarea-header">
+                                    <label for="source-resume-text">Or Paste Resume Content</label>
+                                    <span id="source-char-count" class="char-count">0 chars</span>
+                                </div>
+                                <textarea id="source-resume-text" class="flex-grow resume-textarea" placeholder="Paste your current resume details here (Skills, Experience, Projects, Education, etc.)..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Column 2: Target Job Description -->
+                    <div class="card glass-panel flex-column">
+                        <div class="card-header">
+                            <div class="card-title">
+                                <i class="fa-solid fa-briefcase icon-purple"></i>
+                                <h2>2. Target Job Description</h2>
+                            </div>
+                            <span class="card-subtitle">Paste the requirements for the job you want to target</span>
+                        </div>
+
+                        <div class="card-content flex-grow flex-column">
+                            <div class="form-group flex-grow flex-column">
+                                <div class="textarea-header">
+                                    <label for="jd-text">Paste Job Description (JD)</label>
+                                    <span id="jd-char-count" class="char-count">0 chars</span>
+                                </div>
+                                <textarea id="jd-text" class="flex-grow jd-textarea" placeholder="Paste the complete job description text here (Key requirements, responsibilities, qualifications, tech stack)..."></textarea>
+                            </div>
+                            
+                            <!-- Template Selection -->
+                            <div class="form-group margin-top-md">
+                                <label>Choose Output Template Style (ATS-Only)</label>
+                                <div class="template-grid-picker">
+                                    <div class="template-picker-item selected" data-template="sharp">
+                                        <div class="template-mock-icon"><i class="fa-solid fa-square-poll-vertical"></i></div>
+                                        <div class="template-details">
+                                            <strong>Sharp</strong>
+                                            <span>IBM Plex Serif font, clean lines</span>
+                                        </div>
+                                    </div>
+                                    <div class="template-picker-item" data-template="minimal">
+                                        <div class="template-mock-icon"><i class="fa-solid fa-table-cells-large"></i></div>
+                                        <div class="template-details">
+                                            <strong>Minimal</strong>
+                                            <span>DM Sans font, margin layout</span>
+                                        </div>
+                                    </div>
+                                    <div class="template-picker-item" data-template="classic">
+                                        <div class="template-mock-icon"><i class="fa-solid fa-book-open"></i></div>
+                                        <div class="template-details">
+                                            <strong>Classic</strong>
+                                            <span>Georgia font, centered headings</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="align-actions margin-top-lg">
+                                <button id="btn-align-cv" class="btn btn-primary btn-lg btn-glow btn-block">
+                                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                                    <span>Align My Resume</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Workspace Screen 2: Loading & Progress (Shown during alignment) -->
+            <div id="loading-screen" class="workspace-screen">
+                <div class="loading-container glass-panel">
+                    <div class="spinner-container">
+                        <div class="loading-glow"></div>
+                        <div class="spinner"></div>
+                        <i class="fa-solid fa-wand-magic-sparkles spinner-icon"></i>
+                    </div>
+                    <h2>Aligning Your Resume</h2>
+                    <p class="loading-subtitle">Our AI model is reorganizing and highlighting matching sections...</p>
+                    
+                    <div class="progress-bar-container">
+                        <div id="progress-bar" class="progress-bar"></div>
+                    </div>
+
+                    <ul class="progress-steps">
+                        <li id="step-1" class="step active"><span class="step-dot"></span> Analyzing resume structure...</li>
+                        <li id="step-2" class="step"><span class="step-dot"></span> Extracting Job Description keywords...</li>
+                        <li id="step-3" class="step"><span class="step-dot"></span> Generating tailored experience adjustments...</li>
+                        <li id="step-4" class="step"><span class="step-dot"></span> Highlighting differences & formatting...</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Workspace Screen 3: Side-by-Side Comparison (Shown after alignment) -->
+            <div id="results-screen" class="workspace-screen">
+                <!-- Meta Dashboard Overview -->
+                <div class="results-dashboard glass-panel">
+                    <div class="double-gauge-container">
+                        <div class="gauge-wrapper">
+                            <div class="gauge-container pre-gauge">
+                                <svg class="score-ring" viewBox="0 0 120 120">
+                                    <circle class="score-ring-bg" cx="60" cy="60" r="50"></circle>
+                                    <circle id="pre-score-ring-progress" class="score-ring-fg" cx="60" cy="60" r="50" style="stroke-dasharray: 314; stroke-dashoffset: 314;"></circle>
+                                </svg>
+                                <div class="score-value">
+                                    <span id="pre-score-number">0</span><span class="score-percent">%</span>
+                                    <span class="score-label">Pre-Align</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="gauge-arrow">
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </div>
+                        
+                        <div class="gauge-wrapper">
+                            <div class="gauge-container post-gauge">
+                                <svg class="score-ring" viewBox="0 0 120 120">
+                                    <circle class="score-ring-bg" cx="60" cy="60" r="50"></circle>
+                                    <circle id="post-score-ring-progress" class="score-ring-fg" cx="60" cy="60" r="50" style="stroke-dasharray: 314; stroke-dashoffset: 314;"></circle>
+                                </svg>
+                                <div class="score-value">
+                                    <span id="post-score-number">0</span><span class="score-percent">%</span>
+                                    <span class="score-label">Post-Align</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="meta-metrics">
+                        <div class="metric-item">
+                            <div class="metric-val text-green" id="stat-matches">0</div>
+                            <div class="metric-lbl">Matched Keywords</div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-val text-red" id="stat-missing">0</div>
+                            <div class="metric-lbl">Missing Keywords</div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-val text-purple" id="stat-changes">0</div>
+                            <div class="metric-lbl">AI Modifications</div>
+                        </div>
+                    </div>
+
+                    <div class="divider-v"></div>
+
+                    <div class="dashboard-details">
+                        <div class="keyword-pill-section">
+                            <h4>Matched Keywords:</h4>
+                            <div id="matched-keywords-container" class="keyword-pills">
+                                <!-- Dynamic keywords -->
+                            </div>
+                        </div>
+                        <div class="keyword-pill-section margin-top-sm">
+                            <h4>Missing Keywords Recommended:</h4>
+                            <div id="missing-keywords-container" class="keyword-pills">
+                                <!-- Dynamic keywords -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="divider-v"></div>
+
+                    <div class="dashboard-controls">
+                        <button id="btn-back-inputs" class="btn btn-secondary">
+                            <i class="fa-solid fa-arrow-left"></i> Adjust Inputs
+                        </button>
+                        <button id="btn-direct-download" class="btn btn-primary btn-glow" title="Download Aligned Resume as PDF">
+                            <i class="fa-solid fa-file-pdf"></i> Download PDF
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Comparison Split Layout -->
+                <div class="comparison-grid">
+                    <!-- Left: Original Resume Preview -->
+                    <div class="card glass-panel flex-column">
+                        <div class="card-header border-bottom">
+                            <div class="card-title justify-between">
+                                <div class="flex-align-center gap-sm">
+                                    <i class="fa-solid fa-file-circle-minus icon-red"></i>
+                                    <h2>Original Resume</h2>
+                                </div>
+                                <span class="badge badge-red">Source</span>
+                            </div>
+                        </div>
+                        <div class="card-content comparison-viewer flex-grow">
+                            <div id="original-resume-viewer" class="resume-formatted-content active">
+                                <!-- Parsed/rendered markdown or text -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Aligned Resume Editor/Preview -->
+                    <div class="card glass-panel flex-column">
+                        <div class="card-header border-bottom">
+                            <div class="card-title justify-between">
+                                <div class="flex-align-center gap-sm">
+                                    <i class="fa-solid fa-file-circle-check icon-green"></i>
+                                    <h2>Aligned Resume</h2>
+                                </div>
+                                <div class="flex-align-center gap-sm">
+                                    <div class="template-switcher-control">
+                                        <select id="results-template-select" class="select-template-dropdown">
+                                            <option value="sharp">Sharp (IBM Plex Serif)</option>
+                                            <option value="minimal">Minimal (DM Sans)</option>
+                                            <option value="classic">Classic (Georgia)</option>
+                                        </select>
+                                    </div>
+                                    <button id="btn-edit-aligned" class="btn btn-secondary btn-sm" title="Edit markdown">
+                                        <i class="fa-solid fa-pen"></i> Edit
+                                    </button>
+                                    <span class="badge badge-green">Tailored</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-content comparison-viewer flex-grow relative">
+                            <!-- Visual HTML View with Highlighted Diffs -->
+                            <div id="aligned-resume-viewer" class="resume-formatted-content active">
+                                <!-- Tailored markdown with diff highlights -->
+                            </div>
+                            
+                            <!-- Markdown Editor (Hidden by default, toggled with edit button) -->
+                            <div id="aligned-resume-editor-container" class="resume-editor-container">
+                                <textarea id="aligned-resume-editor" class="editor-textarea"></textarea>
+                                <div class="editor-actions">
+                                    <button id="btn-cancel-edit" class="btn btn-secondary btn-sm">Cancel</button>
+                                    <button id="btn-save-edit" class="btn btn-primary btn-sm">Save Changes</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Google Drive Mock Modal Dialog -->
+    <div id="gdrive-modal" class="modal-backdrop">
+        <div class="modal-content glass-panel">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <i class="fa-brands fa-google-drive icon-gdrive"></i>
+                    <h2>Google Drive File Picker</h2>
+                </div>
+                <button id="btn-close-gdrive" class="btn-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="gdrive-account-indicator">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80" alt="Google Profile" class="gdrive-avatar">
+                    <div class="gdrive-profile-info">
+                        <strong>Suhas Kumar</strong>
+                        <span>suhas.kumar@gmail.com</span>
+                    </div>
+                    <span class="badge badge-green">Connected</span>
+                </div>
+                
+                <div class="gdrive-breadcrumbs">
+                    <span class="breadcrumb-item"><i class="fa-solid fa-cloud"></i> My Drive</span>
+                    <i class="fa-solid fa-chevron-right separator"></i>
+                    <span class="breadcrumb-item active">Resumes & CVs</span>
+                </div>
+                
+                <div class="gdrive-file-list">
+                    <div class="gdrive-header-row">
+                        <span class="col-name">Name</span>
+                        <span class="col-date">Last Modified</span>
+                        <span class="col-size">Size</span>
+                    </div>
+                    <div class="gdrive-rows-container">
+                        <div class="gdrive-row" data-filename="Resume_FullStack_Engineer.docx" data-filetype="docx">
+                            <span class="col-name"><i class="fa-solid fa-file-word icon-word"></i> Resume_FullStack_Engineer.docx</span>
+                            <span class="col-date">May 12, 2026</span>
+                            <span class="col-size">48 KB</span>
+                        </div>
+                        <div class="gdrive-row" data-filename="Suhas_Senior_Developer_CV.pdf" data-filetype="pdf">
+                            <span class="col-name"><i class="fa-solid fa-file-pdf icon-pdf"></i> Suhas_Senior_Developer_CV.pdf</span>
+                            <span class="col-date">Jun 02, 2026</span>
+                            <span class="col-size">142 KB</span>
+                        </div>
+                        <div class="gdrive-row" data-filename="Resume_UIUX_Designer.pdf" data-filetype="pdf">
+                            <span class="col-name"><i class="fa-solid fa-file-pdf icon-pdf"></i> Resume_UIUX_Designer.pdf</span>
+                            <span class="col-date">Apr 20, 2026</span>
+                            <span class="col-size">310 KB</span>
+                        </div>
+                        <div class="gdrive-row" data-filename="Draft_Marketing_Resume.txt" data-filetype="txt">
+                            <span class="col-name"><i class="fa-solid fa-file-lines icon-text"></i> Draft_Marketing_Resume.txt</span>
+                            <span class="col-date">Mar 15, 2026</span>
+                            <span class="col-size">8 KB</span>
+                        </div>
+                        <div class="gdrive-row" data-filename="Suhas_Bio_Data.docx" data-filetype="docx">
+                            <span class="col-name"><i class="fa-solid fa-file-word icon-word"></i> Suhas_Bio_Data.docx</span>
+                            <span class="col-date">Jan 10, 2026</span>
+                            <span class="col-size">35 KB</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="btn-cancel-gdrive" class="btn btn-secondary">Cancel</button>
+                <button id="btn-select-gdrive" class="btn btn-primary" disabled>Select File</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- API Error Details Modal -->
+    <div id="api-error-modal" class="modal-backdrop">
+        <div class="modal-content glass-panel" style="max-width: 460px;">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <i class="fa-solid fa-circle-exclamation text-red" style="font-size: 20px; color: var(--red);"></i>
+                    <h2>API Access Denied</h2>
+                </div>
+                <button id="btn-close-api-error" class="btn-close">&times;</button>
+            </div>
+            <div class="modal-body text-secondary" style="font-size: 13.5px; line-height: 1.6; display: flex; flex-direction: column; gap: 12px; padding-bottom: 24px;">
+                <p><strong>Your Gemini API key was rejected with the following error:</strong></p>
+                <div id="api-error-details" style="background: rgba(0, 0, 0, 0.25); padding: 12px 16px; border-radius: var(--border-radius-md); font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: var(--red); border: 1px solid rgba(239, 68, 68, 0.15); word-break: break-word;">
+                    Your project has been denied access. Please contact support.
+                </div>
+                <p>This error typically occurs when the <strong>Generative Language API</strong> is not enabled in your Google Cloud Project, or your API key has restrictions that prevent it from using this service.</p>
+                <p><strong>Suggested Resolution:</strong></p>
+                <ul style="padding-left: 20px; display: flex; flex-direction: column; gap: 6px;">
+                    <li>Enable the "Generative Language API" in your Google Cloud Console.</li>
+                    <li>Verify the API key's restrictions in GCloud APIs & Services Credentials.</li>
+                    <li>Or, switch to Demo/Mock Mode to run the app offline immediately.</li>
+                </ul>
+            </div>
+            <div class="modal-footer" style="flex-direction: column; gap: 10px; padding-top: 16px; border-top: 1px solid var(--border-color);">
+                <button id="btn-err-demo" class="btn btn-primary btn-block">Switch to Demo Mode (Use Mock AI)</button>
+                <button id="btn-err-configure" class="btn btn-secondary btn-block">Keep Key & Try Again Later</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Main JavaScript -->
+    <script src="app.js"></script>
+</body>
+</html>

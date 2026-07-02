@@ -1,0 +1,20 @@
+{
+  "name": "custom-jd-align-resume-creator",
+  "version": "1.0.0",
+  "description": "Side-by-side custom JD Align resume creator",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx http-server -p 3000"
+  },
+  "keywords": [
+    "resume",
+    "cv",
+    "alignment",
+    "job-description",
+    "ats",
+    "ai",
+    "gemini"
+  ],
+  "author": "",
+  "license": "ISC"
+}
